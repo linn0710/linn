@@ -1,1 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Korean Movies</title>
+<style>
+body { background:#111; color:white; font-family:Arial; }
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+.card { background:#222; padding:10px; border-radius:10px; }
+img { width:100%; border-radius:10px; }
+</style>
+</head>
 
+<body>
+
+<h1>🎬 Korean Movies & Dramas</h1>
+<div class="grid" id="movies"></div>
+
+<script>
+const API_KEY = "a66c05af7629c6d5e7942b0375e4942b";
+
+const movies = [
+"Parasite","Train to Busan","The Handmaiden","Oldboy","Snowpiercer",
+"Burning","The Wailing","Memories of Murder","The Host","A Taxi Driver",
+"Crash Landing on You","Goblin","Descendants of the Sun","Itaewon Class",
+"Vincenzo","Hospital Playlist","Reply 1988","Sky Castle","The Glory",
+"Squid Game","Sweet Home","All of Us Are Dead","Kingdom","Signal",
+"Stranger","Mouse","Taxi Driver","Weak Hero Class 1","Start-Up",
+"Business Proposal","Twenty Five Twenty One","Hometown Cha-Cha-Cha",
+
+"The Penthouse","My Mister","Hotel Del Luna","Moon Lovers",
+"Weightlifting Fairy Kim Bok Joo","Fight For My Way","While You Were Sleeping",
+"Healer","Pinocchio","W","Big Mouth","The K2","Arthdal Chronicles",
+"Navillera","Prison Playbook","Life on Mars","Black Knight","Island",
+"The Uncanny Counter","The King Eternal Monarch","Run On",
+"Something in the Rain","Forecasting Love and Weather","Youth of May",
+"Chicago Typewriter","Kill Me Heal Me","It's Okay to Not Be Okay",
+"Legend of the Blue Sea","Angel's Last Mission","Mr Sunshine",
+
+// 🔥 thay phim cổ bằng phim mới nổi hơn
+"Extraordinary Attorney Woo","D.P.","Bloodhounds","Moving",
+"My Name","Hellbound","The Silent Sea","Celebrity",
+"Mask Girl","A Killer's Shopping List","Through the Darkness",
+"Revenant","The Kidnapping Day","Call It Love",
+"Nevertheless","Love Alarm","Our Beloved Summer",
+"Sh**ting Stars","Record of Youth","Encounter",
+"Doona!","See You in My 19th Life","King the Land",
+"Destined with You","My Demon","Marry My Husband",
+"Perfect Marriage Revenge","Vagabond","Doctor Romantic",
+"Dr. Romantic 2","Dr. Romantic 3","Class of Lies"
+];
+
+const container = document.getElementById("movies");
+
+async function getMovie(name){
+  const res = await fetch(
+    `https://api.themoviedb.org/3/search/multi?api_key=${API_KEY}&query=${encodeURIComponent(name)}`
+  );
+  const data = await res.json();
+  return data.results[0];
+}
+
+async function render(){
+  for (let movie of movies){
+    const data = await getMovie(movie);
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    if(data){
+      card.innerHTML = `
+        <img src="https://image.tmdb.org/t/p/w500${data.poster_path}">
+        <h3>${movie}</h3>
+        <p>⭐ ${data.vote_average}</p>
+        <p>${data.overview || "No description"}</p>
+      `;
+    } else {
+      card.innerHTML = `
+        <h3>${movie}</h3>
+        <p>⭐ N/A</p>
+        <p>No data found</p>
+      `;
+    }
+
+    container.appendChild(card);
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
